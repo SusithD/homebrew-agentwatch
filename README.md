@@ -14,4 +14,4 @@ If Homebrew requires explicit trust, review [the formula](Formula/agentwatch.rb)
 
 Open the private link printed by the demo. Press Ctrl+C to stop. Run `aw workspace` to review trusted local checkouts. To uninstall, run `brew uninstall agentwatch` and `brew untap susithd/agentwatch`. Your local workspace data stays on disk.
 
-This tap downloads the official 0.8.1 npm archive, checks its SHA-256 digest and installs locked runtime dependencies with lifecycle scripts disabled. AgentWatch is proprietary beta software. Local use is free. Redistribution requires written permission.
+This tap downloads the official 0.8.2 npm archive, checks its SHA-256 digest and installs locked runtime dependencies with lifecycle scripts disabled. AgentWatch is proprietary beta software. Local use is free. Redistribution requires written permission.
