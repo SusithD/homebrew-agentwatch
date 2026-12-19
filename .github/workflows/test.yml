@@ -1,0 +1,20 @@
+name: Install and test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir -p "$(brew --repository)/Library/Taps/susithd"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/susithd/homebrew-agentwatch"
+          if brew help trust >/dev/null 2>&1; then brew trust --formula susithd/agentwatch/agentwatch; fi
+          brew install susithd/agentwatch/agentwatch
+          brew test susithd/agentwatch/agentwatch
